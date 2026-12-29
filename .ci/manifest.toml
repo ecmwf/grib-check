@@ -1,0 +1,40 @@
+[package]
+name = "grib-check"
+repo = "ecmwf/grib-check"
+visibility = "public"
+allow-stale-deps = true
+compiler-inputs = []
+ci-schedule = "from-dependencies+25"
+ci-pre-commit = false
+full-history = true
+
+[[deps]]
+repo = "ecmwf/eccodes-python"
+package = "eccodes-python"
+ref = "develop"
+compiler-inputs = []
+python-version-input = "python-version"
+
+[matrix.test]
+triggers = ["upstream-change", "rebuild-request"]
+
+# The container and compiler of eccodes' build, whose library the tests load.
+[matrix.test.defaults]
+sccache = false
+job-script = "./.ci/test.sh.j2"
+runs-on = "ubuntu-latest"
+container = "eccr.ecmwf.int/public-ci-images/ubuntu24.04-gcc13-gfortran13"
+platform = "ubuntu-24.04"
+cxx-compiler = "g++-13"
+c-compiler = "gcc-13"
+build-type = "RelWithDebInfo"
+extras = "test"
+
+[[matrix.test.include]]
+python-version = "3.11"
+
+[[matrix.test.include]]
+python-version = "3.12"
+
+[[matrix.test.include]]
+python-version = "3.13"
